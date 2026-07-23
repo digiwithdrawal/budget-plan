@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1775d1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Debt Suite">
+<title>DEBT SUITE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">DS</div><div><strong>DEBT SUITE</strong><span>Paycheck-first debt planning</span></div></div>
+  <nav>
+    <button class="nav active" data-view="dashboard">Dashboard</button>
+    <button class="nav" data-view="calendar">Calendar</button>
+    <button class="nav" data-view="debts">Debts</button>
+    <button class="nav" data-view="calculator">Calculator</button>
+    <button class="nav" data-view="transactions">Transactions</button>
+    <button class="nav" data-view="recurring">Recurring</button>
+    <button class="nav" data-view="settings">Settings</button>
+  </nav>
+  <p class="side-note">Data autosaves locally on this device. Export a backup regularly.</p>
+</aside>
+<main>
+<header class="topbar">
+  <div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Know what is safe to spend before your next payday.</p></div>
+  <div class="top-actions"><span id="saveIndicator">✓ Saved</span><button id="quickAdd">+ Add</button></div>
+</header>
+
+<section id="dashboard" class="view active">
+  <div class="cards">
+    <article class="metric blue"><span>Checking</span><strong id="dashChecking">$0.00</strong><button class="link" data-open-balance>Update</button></article>
+    <article class="metric green"><span>Savings</span><strong id="dashSavings">$0.00</strong><button class="link" data-open-balance>Update</button></article>
+    <article class="metric navy"><span>Total debt remaining</span><strong id="dashDebt">$0.00</strong><small id="dashDebtPaid">$0 paid</small></article>
+    <article class="metric mint"><span>Safe to spend</span><strong id="dashSafe">$0.00</strong><small id="dashReserved">$0 reserved</small></article>
+  </div>
+  <div class="dashboard-grid">
+    <section class="panel"><div class="section-head"><div><h2>Individual debts</h2><p>Every debt is created and named by the user.</p></div><button data-add="debt">+ Debt</button></div><div id="debtCards" class="debt-list"></div></section>
+    <section class="panel"><div class="section-head"><div><h2>Paycheck plan</h2><p>Upcoming obligations before the next income event.</p></div></div><div id="paycheckPlan"></div></section>
+  </div>
+  <section class="panel"><div class="section-head"><div><h2>Smart suggestion</h2><p>Recommendations never use money reserved for upcoming bills or your safety buffer.</p></div></div><div id="suggestion" class="suggestion"></div></section>
+</section>
+
+<section id="calendar" class="view">
+  <div class="panel calendar-panel">
+    <div class="calendar-toolbar"><div class="cal-nav"><button id="prevMonth" class="secondary">‹</button><button id="todayBtn" class="secondary">Today</button><button id="nextMonth" class="secondary">›</button></div><h2 id="calendarTitle"></h2><div class="view-switch"><button class="cal-mode active" data-mode="month">Month</button><button class="cal-mode" data-mode="agenda">Agenda</button></div></div>
+    <div id="categoryFilters" class="category-filters"></div>
+    <div id="monthView"><div class="week-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="calendarGrid" class="calendar-grid"></div></div>
+    <div id="agendaView" class="agenda" hidden></div>
+  </div>
+</section>
+
+<section id="debts" class="view"><div class="panel"><div class="section-head"><div><h2>Debts</h2><p>Add any loan, card, medical balance, or custom debt.</p></div><button data-add="debt">+ Add debt</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Balance</th><th>APR</th><th>Minimum</th><th>Due</th><th>Projected payoff</th><th></th></tr></thead><tbody id="debtTable"></tbody></table></div></div></section>
+
+<section id="calculator" class="view"><div class="calculator-grid"><div class="panel"><h2>Debt payoff calculator</h2><label>Debt<select id="calcDebt"></select></label><label>Monthly payment<input id="calcPayment" type="number" min="0" step="0.01"></label><label>Extra monthly payment<input id="calcExtra" type="number" min="0" step="0.01" value="0"></label><button id="runCalc">Calculate payoff</button><div id="calcResult" class="calc-result"></div></div><div class="panel"><h2>Compare strategies</h2><label>Monthly debt budget<input id="strategyBudget" type="number" min="0" step="0.01"></label><div class="strategy-buttons"><button data-strategy="snowball">Snowball</button><button data-strategy="avalanche">Avalanche</button><button data-strategy="cashflow">Cash-flow</button></div><div id="strategyResult"></div></div></div></section>
+
+<section id="transactions" class="view"><div class="panel"><div class="section-head"><div><h2>Transactions</h2><p>Income, bills, purchases, transfers, and debt payments.</p></div><button data-add="transaction">+ Add transaction</button></div><div class="filters"><input id="transactionSearch" placeholder="Search transactions"><select id="transactionTypeFilter"><option value="">All types</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Title</th><th>Type</th><th>Amount</th><th>Status</th><th>Linked debt</th><th></th></tr></thead><tbody id="transactionTable"></tbody></table></div></div></section>
+
+<section id="recurring" class="view"><div class="panel"><div class="section-head"><div><h2>Recurring items</h2><p>Automatically creates planned calendar entries.</p></div><button data-add="recurring">+ Add recurring</button></div><div id="recurringList" class="recurring-list"></div></div></section>
+
+<section id="settings" class="view"><div class="settings-grid"><div class="panel"><h2>Balances & safety</h2><label>Checking balance<input id="settingChecking" type="number" step="0.01"></label><label>Savings balance<input id="settingSavings" type="number" step="0.01"></label><label>Minimum checking buffer<input id="settingBuffer" type="number" min="0" step="0.01"></label><button id="saveSettings">Save settings</button></div><div class="panel"><h2>Data</h2><button id="exportData" class="secondary">Export backup</button><label class="button secondary">Import backup<input id="importData" type="file" accept=".json" hidden></label><button id="loadSample" class="secondary">Load sample data</button><button id="resetData" class="danger">Reset all data</button></div><div class="panel"><h2>Categories & colors</h2><div id="categorySettings"></div><button id="addCategory" class="secondary">+ Custom category</button></div></div></section>
+</main>
+
+<nav class="mobile-nav"><button class="nav active" data-view="dashboard">Home</button><button class="nav" data-view="calendar">Calendar</button><button id="mobileAdd" class="mobile-add">+</button><button class="nav" data-view="debts">Debts</button><button class="nav" data-view="settings">More</button></nav>
+
+<div id="modalOverlay" class="overlay" hidden><form id="modalForm" class="modal"><div class="modal-head"><div><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><button type="button" id="closeModal" class="icon-btn">×</button></div><input id="modalKind" type="hidden"><input id="editId" type="hidden"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" id="deleteItem" class="danger ghost">Delete</button><span></span><button type="button" id="cancelModal" class="secondary">Cancel</button><button type="submit">Save</button></div></form></div>
+
+<div id="quickMenu" class="quick-menu" hidden><button data-add="transaction">Transaction</button><button data-add="debt">Debt</button><button data-add="recurring">Recurring item</button></div>
+<script src="app.js"></script>
+</body></html>
